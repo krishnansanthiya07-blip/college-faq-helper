@@ -1,10 +1,26 @@
-from flask import Flask
-app=Flask(__name__)
-@app.route("/")
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+@app.route("/", methods=["GET", "POST"])
 def home():
-    return "<h1>College FAQ Helper</h1><p>It works.</p>"
-@app.route("/about")
-def about():
-    return "<p>Built by Ms.Santhiya K.</p>"
-if __name__=="__main__":
+    question = ""
+    result = None
+
+    if request.method == "POST":
+        question = request.form.get("question", "")
+
+        result = {
+            "answer": "Your FAQ application is working! Your question is: " + question,
+            "source": "Test",
+            "mode": "faq"
+        }
+
+    return render_template(
+        "index.html",
+        question=question,
+        result=result
+    )
+
+if __name__ == "__main__":
     app.run(debug=True)
